@@ -32,7 +32,7 @@ The dataset includes information about police stops, including geographic inform
 
 The dataset is processed using PySpark for cleaning, feature engineering, and model preparation.
 
-**Dataset download:** [Insert official dataset URL]
+**Dataset download:** https://data.lacity.org/Public-Safety/LAPD-RIPA-AB-953-STOP-Person-Detail-from-7-1-2018-/bwdf-y5fe/about_data
 
 ## 4. Machine Learning Algorithms
 
