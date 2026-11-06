@@ -17,9 +17,9 @@ The objective is to compare machine learning models based on predictive performa
 
 | Member | Responsibilities |
 |---|---|
-| Member 1 — [Name] | Data preparation, Logistic Regression, Naive Bayes, CrossValidation, TrainValidationSplit, and feature importance |
-| Member 2 — [Name] | Data preparation, Decision Tree, and Random Forest |
-| Member 3 — [Name] | Data preparation, Gradient-Boosted Tree, model evaluation, and comparison |
+| Member 1 — McDonald Amaefule | Data preparation, Logistic Regression, Naive Bayes, CrossValidation, TrainValidationSplit, and feature importance |
+| Member 2 — Zichen Xue | Data preparation, Decision Tree, and Random Forest |
+| Member 3 — Vanessa Meraz | Data preparation, Gradient-Boosted Tree, model evaluation, and comparison |
 | All Members | Collaboration on Naive Bayes, interpretation, project analysis, presentation, and term paper |
 
 ## 3. Dataset
