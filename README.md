@@ -89,6 +89,18 @@ Results for Decision Tree, Random Forest, and Gradient-Boosted Tree will be inco
 | CrossValidation | 110.93 seconds |
 | TrainValidationSplit | 48.26 seconds |
 
+### Preliminary Model Results — Member 2
+
+| Model | Accuracy | Arrest Recall | ROC-AUC |
+|---|---:|---:|---:|
+| Decision Tree | 89.55% | 9.13% | 0.7137 |
+| Random Forest | 89.40% | 6.76% | 0.8230 |
+
+| Model | Training Time |
+|---|---:|
+| Decision Tree | 310.85 seconds |
+| Random Forest | 312.90 seconds |
+
 ## 7. Permutation Feature Importance
 
 Permutation Feature Importance is used to evaluate how individual features affect model prediction performance.
