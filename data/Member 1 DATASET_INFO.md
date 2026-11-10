@@ -20,8 +20,6 @@ Our project uses Apache Spark and PySpark to predict whether a police stop resul
 
 Due to computing and processing limitations in Databricks Free Edition, our machine learning experiments use a smaller sample of approximately 20,000 records.
 
-**Sample File:** `LAPD_sample_20k.csv`
-
 The original dataset contains approximately 2.8 GB of data. The full dataset is available through the official source linked above.
 
 The 20,000-record sample is used for model development, training, testing, and evaluation.
