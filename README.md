@@ -93,13 +93,14 @@ Results for Decision Tree, Random Forest, and Gradient-Boosted Tree will be inco
 
 | Model | Accuracy | Arrest Recall | ROC-AUC |
 |---|---:|---:|---:|
-| Decision Tree | 89.55% | 9.13% | 0.7137 |
-| Random Forest | 89.40% | 6.76% | 0.8230 |
+| Decision Tree | 89.71% | 10.27% | 0.6984 |
+| Random Forest | 89.71% | 9.87% | 0.8315 |
 
 | Model | Training Time |
 |---|---:|
-| Decision Tree | 310.85 seconds |
-| Random Forest | 312.90 seconds |
+| Decision Tree | 310.50 seconds |
+| Random Forest | 313.41 seconds |
+
 
 ## 7. Permutation Feature Importance
 
