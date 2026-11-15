@@ -105,13 +105,13 @@ Results for Decision Tree, Random Forest, and Gradient-Boosted Tree will be inco
 
 | Model | Accuracy | Arrest Recall | ROC-AUC | Precision | F1 Score |
 |---|---:|---:|---:|---:|---:|
-| Gradient-Boosted Tree w/ Demograpic Data | 0.9235 | 0.4615 | 0.8954| 0.7421 | 0.5691 |
-| Gradient-Boosted Tree w/o Demograpic Data | 0.924 | 0.4686 | 0.8932| 0.7414 | 0.5742 |
+| Gradient-Boosted Tree w/ Cross Validation | 0.9235 | 0.4615 | 0.8954| 0.7421 | 0.5691 |
+| Gradient-Boosted Tree w/ Train Validation Split | 0.9235 | 0.4615 | 0.8954 | 0.7421 | 0.5691 |
 
 | Model | Training Time |
 |---|---:|
-| Gradient-Boosted Tree | 2 minutes |
-| Gradient-Boosted Tree w/o Demographic Data| 1 minute |
+| Gradient-Boosted Tree w/ Cross Validation| 28 min |
+| Gradient-Boosted Tree w/ Train Validation Split| 14 min |
 
 ## 7. Permutation Feature Importance
 
