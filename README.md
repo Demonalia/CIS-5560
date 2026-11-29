@@ -103,11 +103,11 @@ Results for Decision Tree, Random Forest, and Gradient-Boosted Tree will be inco
 
 ### Preliminary Model Results — Member 3
 
-| Model | Accuracy | Arrest Recall | ROC-AUC | Precision | F1 Score | TP | TN | FP | FN |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gradient-Boosted Tree w/ Cross Validation | 0.9251 | 0.4920 | 0.9031| 0.7438 | 0.5922 | 1963 | 31412 | 676 | 2027 |
-| Gradient-Boosted Tree w/ Train Validation Split | 0.9251 | 0.4920 | 0.9031 | 0.7438 | 0.5922 | 1963 | 31412 | 676 | 2027 | 
-| Gradient-Boosted Tree w/o Demographic predictors | 0.9240 | 0.4830 | 0.9029 | 0.7397 | 0.5844 | 1927 | 31410 | 678 | 2063 |
+| Model | PR AUC | ROC AUC | Accuracy | Precision | Recall | F1 Score | TP | TN | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gradient-Boosted Tree w/ Cross Validation | 0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
+| Gradient-Boosted Tree w/ Train Validation Split |  0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
+| Gradient-Boosted Tree w/o Demographic predictors | 0.6463 | 0.8932 | 0.924 | 0.7414 | 0.4686 | 0.5742 | 1849 | 31471 | 645 | 2097 |
 
 | Model | Training Time on Hadoop|
 |---|---:|
