@@ -7,9 +7,9 @@
 
 ## 1. Project Overview
 
-This project analyzes the LAPD RIPA (AB 953) STOP Person Detail dataset to predict whether a person stop will result in a custodial arrest.
+This project analyzes the LAPD RIPA (AB 953) STOP Person Detail dataset to predict whether a person stop resulted in a custodial arrest.
 
-The dataset contains approximately 2.8 GB of police stop records. Apache Spark is used to process the data and implement five classification algorithms.
+The dataset contains approximately 2.97 GB of police stop records, consisting of 3,574,409 records and 135 original attributes. Apache Spark is used to process the data and implement five classification algorithms.
 
 The objective is to compare machine learning models based on predictive performance, computational efficiency, and feature importance.
 
@@ -25,12 +25,16 @@ The objective is to compare machine learning models based on predictive performa
 ## 3. Dataset
 
 **Dataset:** LAPD RIPA (AB 953) STOP Person Detail  
-**Size:** Approximately 2.8 GB  
+**Size:** Approximately 2.97 GB  
+**Total Records:** 3,574,409  
+**Original Attributes:** 135  
 **Prediction Target:** Custodial Arrest (Yes/No)
 
 The dataset includes information about police stops, including geographic information, perceived demographics, and reasons for stops.
 
 The dataset is processed using PySpark for cleaning, feature engineering, and model preparation.
+
+Member 1 utilized the full dataset without random sampling, consisting of 399,859 custodial arrests and 3,174,550 non-arrest outcomes.
 
 **Dataset download:** https://data.lacity.org/Public-Safety/LAPD-RIPA-AB-953-STOP-Person-Detail-from-7-1-2018-/bwdf-y5fe/about_data
 
@@ -44,7 +48,7 @@ Five classification algorithms are implemented using Apache Spark ML:
 4. Gradient-Boosted Tree
 5. Naive Bayes
 
-Models are evaluated using a held-out test dataset. Hyperparameter tuning is performed using CrossValidation and TrainValidationSplit.
+Models are evaluated using held-out test datasets. Hyperparameter tuning is performed using CrossValidation and TrainValidationSplit where applicable.
 
 ## 5. Data Preparation
 
@@ -57,6 +61,7 @@ The data preparation process includes:
 - Assembling machine learning features
 - Splitting data into training and testing sets
 - Addressing class imbalance where applicable
+- Storing prepared data and feature vectors using Delta tables where applicable
 
 ## 6. Model Evaluation
 
@@ -66,62 +71,81 @@ Model performance is evaluated using:
 - Precision
 - Recall
 - F1 Score
-- ROC-AUC
+- ROC AUC
+- PR AUC
 - Confusion Matrix
 - Training Time
 
-### Preliminary Model Results — Member 1
+### Model Results — Member 1 (Full Dataset)
 
-| Model | Accuracy | Arrest Recall | ROC-AUC |
+The full-dataset experiment used 2,860,093 training records, 714,316 testing records, six original predictors, and 1,178 feature dimensions.
+
+| Model | Accuracy | Arrest Recall | ROC AUC |
 |---|---:|---:|---:|
-| Logistic Regression | 88.17% | 10.25% | 0.8174 |
-| Naive Bayes | 86.00% | 21.87% | 0.5651 |
-| Weighted Logistic Regression | 78.49% | 65.60% | 0.7599 |
-| Logistic Regression + CrossValidation | 78.37% | 80.87% | 0.8200 |
-| Logistic Regression + TrainValidationSplit | 78.37% | 80.87% | 0.8200 |
+| Logistic Regression | 89.47% | 9.02% | 0.8450 |
+| Naive Bayes | 87.67% | 25.78% | 0.5820 |
+| Weighted Logistic Regression | 79.04% | 82.28% | 0.8456 |
+| Logistic Regression + CrossValidation | 79.18% | 82.14% | 0.8478 |
+| Logistic Regression + TrainValidationSplit | 79.18% | 82.14% | 0.8478 |
 
-Results for Decision Tree, Random Forest, and Gradient-Boosted Tree will be incorporated into the final comparison.
+### Computing Time — Member 1
 
-### Computing Time
-
-| Tuning Method | Training Time |
+| Model | Training Time |
 |---|---:|
-| CrossValidation | 110.93 seconds |
-| TrainValidationSplit | 48.26 seconds |
+| Logistic Regression | 14.50 seconds |
+| Naive Bayes | 3.66 seconds |
+| Weighted Logistic Regression | 9.77 seconds |
+| Logistic Regression + CrossValidation | 181.22 seconds |
+| Logistic Regression + TrainValidationSplit | 71.74 seconds |
 
-### Preliminary Model Results — Member 2
+TrainValidationSplit reduced hyperparameter optimization time by approximately 60.41% compared with CrossValidation while achieving identical reported test performance.
 
-| Model | Accuracy | Arrest Recall | ROC-AUC |
+### Model Results — Member 2
+
+| Model | Accuracy | Arrest Recall | ROC AUC |
 |---|---:|---:|---:|
 | Decision Tree | 89.66% | 10.48% | 0.7025 |
 | Random Forest | 89.66% | 10.27% | 0.8275 |
+
+### Computing Time — Member 2
 
 | Model | Training Time |
 |---|---:|
 | Decision Tree | 361.19 seconds |
 | Random Forest | 421.22 seconds |
 
-### Preliminary Model Results — Member 3
+### Model Results — Member 3
 
 | Model | PR AUC | ROC AUC | Accuracy | Precision | Recall | F1 Score | TP | TN | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gradient-Boosted Tree w/ Cross Validation | 0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
-| Gradient-Boosted Tree w/ Train Validation Split |  0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
-| Gradient-Boosted Tree w/o Demographic predictors | 0.6463 | 0.8932 | 0.924 | 0.7414 | 0.4686 | 0.5742 | 1849 | 31471 | 645 | 2097 |
+| Gradient-Boosted Tree w/ Train Validation Split | 0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
+| Gradient-Boosted Tree w/o Demographic Predictors | 0.6463 | 0.8932 | 0.924 | 0.7414 | 0.4686 | 0.5742 | 1849 | 31471 | 645 | 2097 |
 
-| Model | Training Time on Hadoop|
+### Computing Time — Member 3
+
+| Model | Training Time on Hadoop |
 |---|---:|
-| Gradient-Boosted Tree w/ Cross Validation| 2 hrs 11 min |
-| Gradient-Boosted Tree w/ Train Validation Split| 55 min |
-| Gradient-Boosted Tree w/o demographic predictors | 1 min |
+| Gradient-Boosted Tree w/ Cross Validation | 2 hrs 11 min |
+| Gradient-Boosted Tree w/ Train Validation Split | 55 min |
+| Gradient-Boosted Tree w/o Demographic Predictors | 1 min |
 
 ## 7. Permutation Feature Importance
 
-Permutation Feature Importance is used to evaluate how individual features affect model prediction performance.
+Permutation Feature Importance is used to evaluate how individual predictors affect model performance by measuring the decrease in ROC AUC after randomly shuffling each predictor.
 
-Preliminary results indicate that Reason for Stop and Reporting District are among the most influential predictors.
+### Member 1 — Feature Importance Results
 
-The feature-importance results will be finalized after verifying consistency with the model evaluation baseline.
+| Predictor | Logistic Regression + CV/TVS | Naive Bayes |
+|---|---:|---:|
+| Reason for Stop | 0.2787 | 0.0791 |
+| Reporting District | 0.0227 | 0.0129 |
+| Perceived Gender | 0.0027 | 0.0060 |
+| Area Name | 0.0023 | 0.0001 |
+| Perceived Race Before Contact | 0.0010 | -0.0181 |
+| Perceived Age | 0.0002 | -0.0075 |
+
+Reason for Stop and Reporting District were the most influential predictors across Member 1's evaluated models. These results represent predictive associations rather than causal relationships.
 
 ## 8. Project Files
 
@@ -143,6 +167,10 @@ The feature-importance results will be finalized after verifying consistency wit
 
 The project compares five classification algorithms for predicting custodial arrests using Apache Spark ML.
 
-Preliminary results from Member 1 demonstrate that tuned Logistic Regression can achieve higher arrest recall than the original model, although this comes with lower overall accuracy and precision.
+Member 1's full-dataset results demonstrate that class weighting and hyperparameter optimization substantially improve arrest detection. Optimized Logistic Regression achieved an arrest recall of 82.14% and a ROC AUC of 0.8478, while TrainValidationSplit reduced optimization time by approximately 60.41% compared with CrossValidation.
 
-The final model selection will be based on the complete comparison across all five algorithms, including performance, computing time, and limitations.
+Naive Bayes demonstrated strong computational efficiency, while Gradient-Boosted Tree achieved the highest reported overall accuracy and ROC AUC across the team experiments.
+
+Direct comparisons are limited by differences in dataset sizes, selected predictors, preprocessing procedures, and computing environments. Member 1's reported full-dataset results are also subject to verification following a correction to the training and testing split procedure.
+
+The findings highlight the importance of balancing predictive performance, computational efficiency, and minority-class detection when analyzing imbalanced Big Data datasets. This project is intended for retrospective academic research rather than operational policing decisions.
