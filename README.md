@@ -114,21 +114,21 @@ TrainValidationSplit reduced hyperparameter optimization time by approximately 6
 | Decision Tree | 361.19 seconds |
 | Random Forest | 421.22 seconds |
 
-### Model Results — Member 3
+### Model Results — Member 3 (Full dataset - 3,630,085 records) 
 
 | Model | PR AUC | ROC AUC | Accuracy | Precision | Recall | F1 Score | TP | TN | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gradient-Boosted Tree w/ Cross Validation | 0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
-| Gradient-Boosted Tree w/ Train Validation Split | 0.646 | 0.8954 | 0.9235 | 0.7421 | 0.4615 | 0.5691 | 1821 | 31483 | 633 | 2125 |
-| Gradient-Boosted Tree w/o Demographic Predictors | 0.6463 | 0.8932 | 0.924 | 0.7414 | 0.4686 | 0.5742 | 1849 | 31471 | 645 | 2097 |
+| Gradient-Boosted Tree w/ Cross Validation | 0.6146 | 0.896 | 0.8303 | 0.3748 | 0.8241 | 0.5153 | 3252 | 26692 | 5424 | 694 |
+| Gradient-Boosted Tree w/ Train Validation Split | 0.6146 | 0.896 | 0.8303 | 0.3748 | 0.8241 | 0.5153 | 3252 | 26692 | 5424 | 694 |
+| Gradient-Boosted Tree w/o Demographic Predictors | 0.6127 | 0.8926 | 0.8333 | 0.3792 | 0.8211 | 0.5188 | 3240 | 26811 | 5305 | 706 |
 
 ### Computing Time — Member 3
 
-| Model | Training Time on Hadoop |
+| Model | Training Time |
 |---|---:|
-| Gradient-Boosted Tree w/ Cross Validation | 2 hrs 11 min |
-| Gradient-Boosted Tree w/ Train Validation Split | 55 min |
-| Gradient-Boosted Tree w/o Demographic Predictors | 1 min |
+| Gradient-Boosted Tree w/ Cross Validation | 1463.61 sec |
+| Gradient-Boosted Tree w/ Train Validation Split | 749.38 sec |
+| Gradient-Boosted Tree w/o Demographic Predictors | 88.36 sec |
 
 ## 7. Permutation Feature Importance
 
@@ -146,6 +146,15 @@ Permutation Feature Importance is used to evaluate how individual predictors aff
 | Perceived Age | 0.0002 | -0.0075 |
 
 Reason for Stop and Reporting District were the most influential predictors across Member 1's evaluated models. These results represent predictive associations rather than causal relationships.
+
+### Member 3 - Feature Importance Results (top 5)
+| Feature | Mean Importance |
+|---|---|
+| Reason for Stop | 0.2786 |
+| Basis of Reasonable Suspicion 2 | 0.1692 |
+| Offense Type / Statute | .1272 |
+| Basis of Reasonable Suspicion 1 | .0131 |
+| Perceived Age | 0.0054 |
 
 ## 8. Project Files
 
