@@ -114,21 +114,19 @@ TrainValidationSplit reduced hyperparameter optimization time by approximately 6
 | Decision Tree | 361.19 seconds |
 | Random Forest | 421.22 seconds |
 
-### Model Results — Member 3 (Full dataset - 3,630,085 records) 
+### Model Results — Member 3 (Full weighted dataset - 3,630,085 records) 
 
 | Model | PR AUC | ROC AUC | Accuracy | Precision | Recall | F1 Score | TP | TN | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gradient-Boosted Tree w/ Cross Validation | 0.6146 | 0.896 | 0.8303 | 0.3748 | 0.8241 | 0.5153 | 3252 | 26692 | 5424 | 694 |
-| Gradient-Boosted Tree w/ Train Validation Split | 0.6146 | 0.896 | 0.8303 | 0.3748 | 0.8241 | 0.5153 | 3252 | 26692 | 5424 | 694 |
-| Gradient-Boosted Tree w/o Demographic Predictors | 0.6127 | 0.8926 | 0.8333 | 0.3792 | 0.8211 | 0.5188 | 3240 | 26811 | 5305 | 706 |
+| Gradient-Boosted Tree w/ Cross Validation | 0.6385 | 0.9012 | 0.8256 | 0.3757 | 0.8319 | 0.5177 | 67,980 | 531,892 | 112,952 | 13,726 |
+| Gradient-Boosted Tree w/ Train Validation Split | 0.6387 | 0.9013 | 0.8256 | 0.3757 | 0.8319 | 0.5177 | 67,980 | 531,892 | 112,952 | 13,726 |
 
 ### Computing Time — Member 3
 
 | Model | Training Time |
 |---|---:|
-| Gradient-Boosted Tree w/ Cross Validation | 1463.61 sec |
-| Gradient-Boosted Tree w/ Train Validation Split | 749.38 sec |
-| Gradient-Boosted Tree w/o Demographic Predictors | 88.36 sec |
+| Gradient-Boosted Tree w/ Cross Validation | 23,208.82 sec |
+| Gradient-Boosted Tree w/ Train Validation Split | 11,372.53 sec |
 
 ## 7. Permutation Feature Importance
 
@@ -150,11 +148,11 @@ Reason for Stop and Reporting District were the most influential predictors acro
 ### Member 3 - Feature Importance Results (top 5)
 | Feature | Mean Importance |
 |---|---|
-| Reason for Stop | 0.2786 |
-| Basis of Reasonable Suspicion 2 | 0.1692 |
-| Offense Type / Statute | .1272 |
-| Basis of Reasonable Suspicion 1 | .0131 |
-| Perceived Age | 0.0054 |
+| Reason for Stop | 0.2512 |
+| Basis of Reasonable Suspicion 2 | 0.1626 |
+| Offense Type / Statute | .1384 |
+| Basis of Reasonable Suspicion 1| .0103 |
+| Basis of Reasonable Suspicion 5 | 0.0088 |
 
 ## 8. Project Files
 
